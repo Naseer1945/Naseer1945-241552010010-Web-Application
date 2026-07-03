@@ -1,0 +1,94 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Atau font sans-serif lainnya */
+}
+
+body {
+    background-color: #fffaf2; /* Latar belakang krem sesuai gambar */
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px; /* Padding diperlebar agar lebih rapi */
+    height: 80px;
+    background: transparent; /* Transparan agar menyatu dengan body */
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: green; /* Warna oranye Tazkia */
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: black;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 80vh;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: #2d3436;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.highlight {
+    color: #f37021; /* Warna oranye untuk "Digital Products" */
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #025852;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-filled {
+    background-color: #f37021;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ff6200;
+    padding: 14px 28px;
+    border: 2px solid #f95f00;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}

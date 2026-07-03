@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi Lengkap</title>
+    <style>
+        /* Sedikit style tambahan agar lebih rapi, tetap pakai inline di elemen */
+        body { font-family: Arial, sans-serif; margin: 10px; background: #f9f9f9; }
+        form { max-width: 500px; margin: auto; background: white; padding: 12px; border: 1px solid #ccc; font-size: 12px; }
+        fieldset { border: 1px solid #aaa; padding: 8px 12px; margin-bottom: 12px; }
+        legend { font-weight: bold; padding: 0 4px; background: white; }
+        label { display: block; margin: 6px 0 2px; }
+        input, select, textarea { width: 100%; padding: 4px; box-sizing: border-box; font-size: 12px; }
+        input[type="radio"], input[type="checkbox"] { width: auto; margin-right: 4px; }
+        .inline-label { display: inline-block; margin-right: 15px; }
+        button { padding: 6px 12px; font-size: 12px; cursor: pointer; margin-right: 6px; }
+    </style>
+</head>
+<body>
+
+<form action="#" method="post">
+
+    <!-- === FIELD 1: DATA PRIBADI === -->
+    <fieldset>
+        <legend>📋 Isi Data Pribadi</legend>
+
+        <label>🗣️Nama lengkap:
+            <input type="text" name="nama" placeholder="Contoh: Raja Sawit" required minlength="3" maxlength="50">
+        </label>
+
+        <label>📧Email:
+            <input type="email" name="email" placeholder="nama@domain.com" required>
+        </label>
+
+        <label>🦽Tanggal lahir:
+            <input type="date" name="tanggal_lahir" required min="1900-01-01" max="2025-12-31">
+        </label>
+
+        <label>Jenis kelamin:</label>
+        <label class="inline-label"><input type="radio" name="gender" value="pria" required> Pria</label>
+        <label class="inline-label"><input type="radio" name="gender" value="wanita" required> Wanita</label>
+        <label class="inline-label"><input type="radio" name="gender" value="kebab" required> Kebab</label>
+
+        <label>📱Nomor telepon (format +62...):
+            <input type="tel" name="telp" placeholder="+628122600960" pattern="\+62[0-9]{9,12}" required>
+        </label>
+    </fieldset>
+
+    <!-- === FIELD 2: DATA AKUN === -->
+    <fieldset>
+        <legend>🔐 Data Akun</legend>
+
+        <label>🪪Username (3-20 karakter):
+            <input type="text" name="username" placeholder="Buat username disini" required minlength="3" maxlength="20">
+        </label>
+
+        <label>🔐Password (min. 6 karakter):
+            <input type="password" name="password" placeholder="Contoh: Admin1234#" required minlength="6">
+        </label>
+
+        <label>🔑Konfirmasi password:
+            <input type="password" name="konfirmasi_password" placeholder="Ulangi password" required>
+        </label>
+
+        <label>👤Foto profil:
+            <input type="file" name="foto" accept="image/*">
+        </label>
+    </fieldset>
+
+    <!-- === FIELD 3: PREFERENSI === -->
+    <fieldset>
+        <legend>⚙️ Preferensi</legend>
+
+        <label>🏳️Negara asal:
+            <select name="negara" required>
+                <option value="" disabled selected>-- Pilih negara --</option>
+                <option value="id">Indonesia</option>
+                <optgroup label="Asia Tenggara">
+                    <option value="my">Malaysia</option>
+                    <option value="sg">Singapura</option>
+                    <option value="dr">Dramaga</option>
+                </optgroup>
+                <optgroup label="Lainnya">
+                    <option value="us">Amerika Serikat</option>
+                    <option value="jp">Jepang</option>
+                    <option value="cr">Caringin</option>
+                </optgroup>
+            </select>
+        </label>
+
+        <label>🛹Hobi (bisa pilih lebih dari satu):</label>
+        <label class="inline-label"><input type="checkbox" name="hobi" value="nanam_sawit"> nanam sawit</label>
+        <label class="inline-label"><input type="checkbox" name="hobi" value="coding"> Coding</label>
+        <label class="inline-label"><input type="checkbox" name="hobi" value="pushrank"> Pushrank</label>
+
+        <label>Warna favorit:
+            <input type="color" name="warna" value="#3498db">
+        </label>
+
+        <label>Tingkat kepuasan (0–100):
+            <input type="range" name="kepuasan" min="0" max="100" value="75">
+        </label>
+
+        <label>🤙kata-kata hari ini:
+            <textarea name="pesan" rows="3" maxlength="200" placeholder="Buat mahakarya disini (maks. 200 karakter)"></textarea>
+        </label>
+
+        <label style="margin-top: 8px;">
+            <input type="checkbox" name="syarat" value="setuju" required> Saya menyetujui <a href="#">syarat dan ketentuan</a> *
+        </label>
+    </fieldset>
+
+    <!-- Tombol aksi -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+        <div>
+            <button type="submit">📨 Daftar</button>
+            <button type="reset">↻ Reset</button>
+        </div>
+        <span style="font-size: 10px; color: black;">* wajib diisi woe</span>
+    </div>
+
+    <!-- Hidden field (contoh) -->
+    <input type="hidden" name="token" value="123abc">
+</form>
+
+</body>
+</html>

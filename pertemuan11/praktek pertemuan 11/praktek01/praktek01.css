@@ -1,0 +1,96 @@
+:root {
+    --bg: #f8fafc;
+    --kartu: #ffffff;
+    --teks: #0f172a;
+    --teks-sekunder: #64748b;
+    --aksen: #3b82f6;
+    --bayangan: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.gelap {
+    --bg: #0f172a;
+    --kartu: #1e293b;
+    --teks: #f8fafc;
+    --teks-sekunder: #94a3b8;
+    --aksen: #60a5fa;
+    --bayangan: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.btn-text::after { content: "🌙 Mode Gelap"; }
+.gelap #theme-btn .btn-text::after { content: "☀️ Mode Terang"; }
+
+body {
+    background-color: var(--bg);
+    color: var(--teks);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#theme-btn {
+    background-color: var(--kartu);
+    color: var(--teks);
+    border: 1px solid var(--teks-sekunder);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    box-shadow: var(--bayangan);
+}
+
+#theme-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--aksen);
+    color: var(--aksen);
+}
+
+.kartu {
+    background-color: var(--kartu);
+    padding: 40px 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--bayangan);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--aksen), #8b5cf6);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    animation: muncul 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes muncul {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.kartu h2 {
+    margin: 0 0 5px 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.kartu p {
+    margin: 0;
+    color: var(--teks-sekunder);
+    font-size: 1rem;
+    font-weight: 500;
+}

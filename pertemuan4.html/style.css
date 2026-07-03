@@ -1,0 +1,149 @@
+/* Penerapan Box-sizing secara global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header & Navigation */
+#main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #225383;
+    color: rgb(18, 18, 75);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(12, 1, 1);
+    transition: 0.3s;
+}
+
+/* Pseudo-class :hover pada menu */
+.nav-links a:hover {
+    color: #3498db;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #f4f4f4;
+    padding: 100px 5%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.btn-primary {
+    padding: 12px 30px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px; /* Border-radius */
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+/* About Us Section */
+.about-section {
+    padding: 80px 5%;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Jarak antar elemen */
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 400px;
+    border: 5px solid #eee; /* Border */
+    border-radius: 15px; /* Rounded corners */
+}
+
+/* Contact Section & Form Styling */
+.contact-section {
+    padding: 80px 5%;
+    background-color: #f9f9f9;
+}
+
+.contact-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 0 auto; /* Centering block element */
+    background: rgb(98, 98, 193);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px; /* Padding */
+    margin-top: 5px;
+    border: 1px solid #ccc; /* Border */
+    border-radius: 4px; /* Border-radius */
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #000204;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-submit:hover {
+    background-color: #e2ff02;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #000000;
+    color: white;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Interaktif - Modern UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="praktek03.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header class="dash-header">
+            <h2>Panel Admin</h2>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tombol-tab aktif" data-tab="ikhtisar">Ikhtisar</button>
+            <button class="tombol-tab" data-tab="statistik">Statistik</button>
+            <button class="tombol-tab" data-tab="pengaturan">Pengaturan</button>
+        </nav>
+
+        <main class="dash-content">
+            <section id="ikhtisar" class="panel aktif">
+                <div class="grid-statistik">
+                    <div class="kartu-stat">
+                        <div class="stat-ikon">👤</div>
+                        <div class="stat-info">
+                            <p>Total Pengguna</p>
+                            <h3 class="penghitung" data-target="1200">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="statistik" class="panel">
+                <div class="panel-kosong">
+                    <p>📊 Konten statistik terperinci akan muncul di area ini.</p>
+                </div>
+            </section>
+
+            <section id="pengaturan" class="panel">
+                <div class="item-akordion">
+                    <button class="judul-akordion">
+                        <span>🎨 Tema Tampilan</span>
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="konten-akordion">
+                        <p>Sesuaikan tampilan visual antarmuka Anda.</p>
+                        <button id="theme-btn" class="btn-aksi">Alihkan Mode Gelap</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Logika Tab Navigation
+        function gantiTab(tabId) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('aktif'));
+            document.querySelectorAll('.tombol-tab').forEach(b => b.classList.remove('aktif'));
+            document.getElementById(tabId).classList.add('aktif');
+            event.target.classList.add('aktif');
+        }
+        document.querySelectorAll('.tombol-tab').forEach(btn => {
+            btn.addEventListener('click', () => gantiTab(btn.dataset.tab));
+        });
+
+        // Logika Accordion
+        document.querySelector('.judul-akordion').addEventListener('click', function() {
+            this.nextElementSibling.classList.toggle('buka');
+            this.classList.toggle('buka-chevron');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulir Validasi - Modern UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="praktek02.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Buat Akun Baru</h2>
+            <p>Silakan isi data diri Anda di bawah ini</p>
+        </div>
+
+        <form id="formulir">
+            <div class="field">
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama" type="text" placeholder="Masukkan nama (Min. 3 karakter)" required 
+                       oninvalid="this.setCustomValidity('Mohon isi nama Anda')" 
+                       oninput="this.setCustomValidity('')">
+                <span class="pesan-error"></span>
+            </div>
+            
+            <div class="field">
+                <label for="email">Alamat Email</label>
+                <input id="email" type="email" placeholder="contoh@email.com" required 
+                       oninvalid="this.setCustomValidity('Mohon masukkan alamat email yang valid')" 
+                       oninput="this.setCustomValidity('')">
+                <span class="pesan-error"></span>
+            </div>
+            
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Minimal 8 karakter" required 
+                       oninvalid="this.setCustomValidity('Mohon isi password Anda')" 
+                       oninput="this.setCustomValidity('')">
+                <span class="pesan-error"></span>
+            </div>
+            
+            <button type="submit" class="btn-submit">Daftar Sekarang</button>
+        </form>
+
+        <div id="sukses" class="tersembunyi">
+            <div class="sukses-icon">✔</div>
+            <p>Pendaftaran Berhasil! Mengalihkan...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

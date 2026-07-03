@@ -1,0 +1,12 @@
+<!-- Same HTML, but now with CSS -->
+<link rel="stylesheet" href="style.css">
+/* style.css */
+h1 { color: navy; font-size: 36px; }
+p { color: gray; line-height: 1.6; }
+button {
+background: #4CAF50;
+color: white;
+padding: 10px 20px;
+border: none;
+border-radius: 5px;
+}

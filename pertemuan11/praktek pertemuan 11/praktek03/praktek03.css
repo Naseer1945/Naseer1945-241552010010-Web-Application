@@ -1,0 +1,156 @@
+:root { 
+    --bg: #f8fafc; 
+    --kartu: #ffffff; 
+    --teks: #0f172a;
+    --teks-pudar: #64748b;
+    --border: #e2e8f0;
+    --aksen: #4f46e5;
+}
+.gelap { 
+    --bg: #0f172a; 
+    --kartu: #1e293b; 
+    --teks: #f8fafc;
+    --teks-pudar: #94a3b8;
+    --border: #334155;
+    --aksen: #818cf8;
+}
+
+body { 
+    background-color: var(--bg); 
+    color: var(--teks); 
+    transition: background-color 0.4s, color 0.4s; 
+    font-family: 'Inter', sans-serif; 
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--kartu);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: background-color 0.4s;
+    border: 1px solid var(--border);
+}
+
+.dash-header {
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dash-header h2 { margin: 0; font-size: 1.4rem; }
+
+.tab-nav { 
+    display: flex; 
+    padding: 15px 30px 0; 
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.01);
+}
+
+.tombol-tab { 
+    padding: 12px 24px; 
+    cursor: pointer; 
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--teks-pudar);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.tombol-tab:hover { color: var(--teks); }
+
+.tombol-tab.aktif { 
+    color: var(--aksen); 
+    border-bottom-color: var(--aksen); 
+}
+
+.dash-content { padding: 30px; min-height: 300px; }
+
+.panel { display: none; animation: fadeIn 0.4s ease; }
+.panel.aktif { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Kartu Statistik */
+.grid-statistik { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.kartu-stat { 
+    background: var(--bg); 
+    padding: 24px; 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--border);
+}
+
+.stat-ikon {
+    font-size: 2rem;
+    background: var(--kartu);
+    width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.stat-info p { margin: 0; color: var(--teks-pudar); font-size: 0.9rem; }
+.stat-info h3 { margin: 5px 0 0; font-size: 1.8rem; }
+
+.panel-kosong {
+    text-align: center; padding: 40px; color: var(--teks-pudar);
+    border: 2px dashed var(--border); border-radius: 12px;
+}
+
+/* Akordion */
+.item-akordion {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.judul-akordion { 
+    width: 100%; 
+    text-align: left; 
+    padding: 16px 20px; 
+    cursor: pointer; 
+    background: var(--bg);
+    border: none;
+    color: var(--teks);
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.judul-akordion:hover { background: var(--border); }
+.judul-akordion .chevron { transition: transform 0.3s; font-size: 0.8rem; }
+.judul-akordion.buka-chevron .chevron { transform: rotate(180deg); }
+
+.konten-akordion { 
+    display: none; 
+    padding: 20px; 
+    border-top: 1px solid var(--border);
+}
+.konten-akordion.buka { display: block; animation: fadeIn 0.3s ease; }
+.konten-akordion p { margin-top: 0; color: var(--teks-pudar); }
+
+.btn-aksi {
+    background: var(--aksen);
+    color: white; border: none;
+    padding: 10px 20px; border-radius: 6px;
+    cursor: pointer; font-weight: 500;
+}
+.btn-aksi:hover { opacity: 0.9; }

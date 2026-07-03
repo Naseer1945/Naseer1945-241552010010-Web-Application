@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KebabKar - Kebab Bakar Istimewa</title>
+    <style>
+        /* Reset & Box Model */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fef9f0;
+        }
+
+        /* Container untuk merapikan konten */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #8b4513; /* warna coklat khas kebab */
+            padding: 1rem 0;
+            border-bottom: 4px solid #d2691e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo (text) */
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 0 #d2691e;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        /* Pseudo-class :hover pada menu */
+        nav ul li a:hover {
+            background-color: #d2691e;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Tombol Login */
+        .login-btn {
+            background-color: #ffd700;
+            color: #8b4513;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #fff;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #ffc800;
+            transform: scale(1.05);
+            border-color: #d2691e;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1200x400/8b4513/ffffff?text=Kebab+Bakar') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+            border-radius: 0 0 50px 50px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #d2691e;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-contact {
+            background-color: #d2691e;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid #ffd700;
+        }
+
+        .btn-contact:hover {
+            background-color: #b85e1a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* About Us Section */
+        .about {
+            background-color: #fff;
+            padding: 60px 20px;
+            margin: 40px 0;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin: 20px 0;
+            text-align: justify;
+        }
+
+        /* Gambar rounded (kotak dengan border-radius) */
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background: #d2691e url('https://via.placeholder.com/500x300/8b4513/ffffff?text=KebabKar+Story') center/cover;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ffd700;
+        }
+
+        /* Menu Section dengan Filter */
+        .menu-section {
+            padding: 40px 0;
+        }
+
+        .filter-container {
+            background-color: #fff0d9;
+            padding: 25px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px dashed #d2691e;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 12px;
+            color: #8b4513;
+            font-size: 1.2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: #fff;
+            border: 2px solid #d2691e;
+            color: #8b4513;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            background-color: #d2691e;
+            color: #fff;
+        }
+
+        /* Grid Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(139,69,19,0.2);
+            border-color: #d2691e;
+        }
+
+        .menu-img {
+            height: 180px;
+            background-color: #d2691e;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Badge rekomendasi */
+        .recom-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ffd700;
+            color: #8b4513;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-info h3 {
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .menu-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #d2691e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .order-badge {
+            background-color: #8b4513;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        /* Services Section (Cara Order & Promo) */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #ffe4c4;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #d2691e;
+            box-shadow: 0 10px 25px rgba(210,105,30,0.15);
+        }
+
+        .service-card h3 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #ffd700;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .order-steps {
+            list-style: none;
+        }
+
+        .order-steps li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .order-steps li::before {
+            content: "🔥";
+            position: absolute;
+            left: 0;
+            color: #d2691e;
+            font-size: 1.2rem;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+            color: #fff;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #fff0d9;
+            padding: 60px 20px;
+            border-radius: 50px 50px 0 0;
+            margin-top: 40px;
+        }
+
+        .contact h2 {
+            color: #8b4513;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #8b4513;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffe4c4;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d2691e;
+        }
+
+        .submit-btn {
+            background-color: #8b4513;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #d2691e;
+            transform: scale(1.02);
+        }
+
+        /* Footer sederhana */
+        footer {
+            background-color: #8b4513;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan Logo, Navigasi, dan Login -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">KebabKar</div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="login-btn">Login</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>KebabKar: Bakar Puas, Rasa Menggoda</h1>
+                <p>Nikmati sensasi kebab panggang dengan pilihan isi melimpah, daging juicy, dan saus spesial. Dibakar sempurna untuk pengalaman kuliner yang berbeda!</p>
+                <a href="#contact" class="btn-contact">Contact Us</a>
+            </div>
+        </section>
+
+        <!-- About Us Section (dengan gambar rounded) -->
+        <section id="about" class="container about">
+            <h2 style="color: #8b4513; margin-bottom: 20px;">About KebabKar</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>KebabKar lahir dari kecintaan pada cita rasa kebab yang autentik, dengan sentuhan inovasi: <strong>dibakar bukan digoreng</strong>. Proses pembakaran memberikan aroma smoky dan tekstur renyah di luar, lembut di dalam. Kami menggunakan daging pilihan, sayuran segar, dan saus racikan sendiri.</p>
+                    <p>Berdiri sejak 2023, KebabKar telah melayani ribuan pelanggan yang ingin menikmati kebab sehat dan lezat. Setiap kebab dibakar dengan api sedang agar kelezatan tetap terjaga. Tersedia pilihan daging sapi, ayam, daging asap, hingga opsi vegetarian. Kami juga menawarkan level pedas yang bisa disesuaikan.</p>
+                </div>
+                <div class="about-image" title="Proses pembakaran kebab"></div>
+            </div>
+        </section>
+
+        <!-- Menu dengan Filter Harga dan Filter Isi -->
+        <section class="container menu-section">
+            <h2 style="color: #8b4513; margin-bottom: 30px;">Menu Spesial Kami</h2>
+            
+            <!-- Filter Container -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <h4>Filter Harga</h4>
+                    <div class="filter-buttons">
+                        <span class="filter-btn">Semua</span>
+                        <span class="filter-btn">< Rp 20K</span>
+                        <span class="filter-btn">Rp 20K - Rp 30K</span>
+                        <span class="filter-btn">> Rp 30K</span>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>Filter Isi</h4>
+                    <div class="filter-buttons">
+                        <span class="filter-btn">Daging</span>
+                        <span class="filter-btn">Keju</span>
+                        <span class="filter-btn">Bawang</span>
+                        <span class="filter-btn">Daging Sapi</span>
+                        <span class="filter-btn">Daging Ayam</span>
+                        <span class="filter-btn">Daging Asap</span>
+                        <span class="filter-btn">Vegetarian</span>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #8b4513; font-style: italic;">Klik filter untuk melihat (demo visual, tidak ada fungsi filter sesungguhnya).</p>
+            </div>
+
+            <!-- Grid Menu dengan Rekomendasi dan Harga -->
+            <div class="menu-grid">
+                <!-- Item 1 (Rekomendasi) -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/d2691e/ffffff?text=Smoke+Beef');">
+                        <span class="recom-badge">Rekomendasi</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Smoke Beef Kebab</h3>
+                        <div class="menu-desc">Daging asap, keju mozzarella, bawang caramel, saus BBQ</div>
+                        <div class="menu-price">Rp 28.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+                <!-- Item 2 (Rekomendasi) -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/8b4513/ffffff?text=Triple+Cheese');">
+                        <span class="recom-badge">Rekomendasi</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Triple Cheese Kebab</h3>
+                        <div class="menu-desc">Keju cheddar, mozzarella, parmesan, smoky beef</div>
+                        <div class="menu-price">Rp 27.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/d2691e/ffffff?text=Chicken+Kebab');"></div>
+                    <div class="menu-info">
+                        <h3>Chicken Kebab</h3>
+                        <div class="menu-desc">Daging ayam panggang, selada, tomat, saus mayonaise</div>
+                        <div class="menu-price">Rp 22.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/8b4513/ffffff?text=Beef+Italiano');"></div>
+                    <div class="menu-info">
+                        <h3>Beef Italiano</h3>
+                        <div class="menu-desc">Daging sapi, saus bolognese, keju, bawang bombay</div>
+                        <div class="menu-price">Rp 30.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+                <!-- Item 5 (Vegetarian) -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/d2691e/ffffff?text=Vegetarian');"></div>
+                    <div class="menu-info">
+                        <h3>Vegetarian Kebab</h3>
+                        <div class="menu-desc">Jamur, paprika, zukini, jagung, saus pesto</div>
+                        <div class="menu-price">Rp 20.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+                <!-- Item 6 (Bawang) -->
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://via.placeholder.com/300x180/8b4513/ffffff?text=Onion+Lover');"></div>
+                    <div class="menu-info">
+                        <h3>Onion Lover</h3>
+                        <div class="menu-desc">Daging sapi, bawang goreng, bawang caramel, saus pedas</div>
+                        <div class="menu-price">Rp 25.000 <span class="order-badge">Bakar</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section: Cara Order dan Promo -->
+        <section id="services" class="container services">
+            <!-- Cara Order -->
+            <div class="service-card">
+                <h3>Cara Order</h3>
+                <ul class="order-steps">
+                    <li>Pilih menu kebab favorit kamu.</li>
+                    <li>Tentukan level pedas dan isian tambahan (keju, bawang, daging asap).</li>
+                    <li>Klik "Order Now" di halaman menu (atau chat WhatsApp).</li>
+                    <li>Kirim bukti pembayaran dan tunggu kebab bakarmu siap!</li>
+                    <li>Bisa delivery atau ambil sendiri (take away).</li>
+                </ul>
+                <p style="margin-top: 20px;">📲 Order via WhatsApp: <strong>0812-3456-7890</strong></p>
+            </div>
+
+            <!-- Promo -->
+            <div class="service-card">
+                <h3>Promo Spesial</h3>
+                <div class="promo-banner">🔥 Buy 1 Get 1 🔥</div>
+                <p>Setiap pembelian Smoke Beef Kebab dapat 1 gratis Chicken Kebab. Berlaku setiap hari Senin & Selasa.</p>
+                <div class="promo-banner" style="background: #ffd700; color:#8b4513;">Diskon 15% untuk member!</div>
+                <p>Daftar login sekarang dan nikmati potongan harga di setiap pembelian.</p>
+                <div class="promo-banner" style="background: #8b4513;">Paket Hemat Nusantara</div>
+                <p>2 Kebab + 2 Minuman hanya Rp 55.000 (hemat 10rb).</p>
+            </div>
+        </section>
+
+        <!-- Contact Section dengan Form -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Hubungi Kami</h2>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="nama">Nama</label>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="4" placeholder="Tanyakan menu, reservasi, atau kritik saran..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 KebabKar - Kebab Bakar Istimewa. All rights reserved.</p>
+        <p style="margin-top: 10px;">Ikuti kami: Instagram @kebabkar | TikTok @kebabkar</p>
+    </footer>
+</body>
+</html>
