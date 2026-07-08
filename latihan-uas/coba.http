@@ -1,0 +1,8 @@
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "rina@email.com",
+  "nama": "Rina Melati",
+  "password": "rahasia123"
+}
